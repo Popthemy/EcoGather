@@ -17,7 +17,7 @@ SECRET_KEY = config('MY_SECRET_KEY')
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('IS_DEBUG',default=False, cast=bool)
+DEBUG = config('IS_DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = ['eco-gather.vercel.app', '.vercel.app', '.now.sh']
 
@@ -34,11 +34,11 @@ DATABASES = {
 
 DATABASES = {
     'default': dj_database_url.config(
-        default=os.getenv("DATABASE_URL"),
+        default=config("DATABASE_URL"),
         engine='django.db.backends.postgresql_psycopg2',
         conn_max_age=0,
         conn_health_checks=True,
         ssl_require=not config(
             "DEBUG", "0") == "1"  # Force SSL in production,
     ),
-    }
+}
