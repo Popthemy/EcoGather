@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About EcoGather - Faith-Driven Digital Solutions</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2f3138;
+            background: #fff;
+        }
+
+        /* Brand Colors and Variables */
+        :root {
+            --primary-green: #2a8c00;
+            --text-dark: #2f3138;
+            --background-white: #fff;
+            --light-green: #e8f5e0;
+            --accent-gold: #d4af37;
+        }
+
+        /* Typography */
+        .heading-primary {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .heading-secondary {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .heading-secondary::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+
+        .text-large {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .text-medium {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Layout Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: var(--light-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #1a5c00 100%);
+            color: white;
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/placeholder.svg?height=800&width=1200') center/cover;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Icon Grid */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .icon-item {
+            text-align: center;
+            color: white;
+        }
+
+        .icon-item i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Content Sections */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .content-text {
+            padding: 2rem;
+        }
+
+        .content-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(42, 140, 0, 0.2);
+        }
+
+        .content-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Mission Cards */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .mission-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(42, 140, 0, 0.1);
+            border-left: 5px solid var(--primary-green);
+            transition: transform 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .mission-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            background: var(--primary-green);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Impact Section */
+        .impact-visual {
+            background: linear-gradient(45deg, var(--light-green) 0%, white 100%);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .impact-visual::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: url('/placeholder.svg?height=100&width=100') center/cover;
+            opacity: 0.1;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, var(--text-dark) 0%, #1a1d23 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-green);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            background: #1a5c00;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(42, 140, 0, 0.3);
+        }
+
+        /* Decorative Elements */
+        .leaf-pattern {
+            position: absolute;
+            top: 50%;
+            right: -50px;
+            transform: translateY(-50%);
+            font-size: 8rem;
+            color: var(--primary-green);
+            opacity: 0.05;
+        }
+
+        .cross-pattern {
+            position: absolute;
+            top: 20px;
+            left: -30px;
+            font-size: 4rem;
+            color: var(--accent-gold);
+            opacity: 0.1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .heading-primary {
+                font-size: 2.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-fade-in">
+                <h1 class="hero-title">EcoGather</h1>
+                <p class="hero-subtitle">Where Faith Meets Sustainability</p>
+                <div class="icon-grid">
+                    <div class="icon-item">
+                        <i class="fas fa-cross"></i>
+                        <p>Faith</p>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-leaf"></i>
+                        <p>Sustainability</p>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>Technology</p>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-users"></i>
+                        <p>Community</p>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-heart"></i>
+                        <p>Stewardship</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2 class="heading-secondary">About Us</h2>
+                    <i class="cross-pattern fas fa-cross"></i>
+                    <p class="text-large">EcoGather is a faith-driven platform at the intersection of technology, stewardship, and sustainability.</p>
+                    <p class="text-medium">We exist to revolutionize the way religious gatherings—especially church programs—share their bulletins, orders of service, and announcements by providing a seamless, digital-first experience.</p>
+                    <p class="text-medium">Born out of a desire to align spiritual gatherings with environmental consciousness, EcoGather replaces thousands of printed bulletins with dynamic, accessible digital alternatives, all while maintaining the sanctity and structure that congregations hold dear.</p>
+                    <blockquote style="border-left: 4px solid var(--primary-green); padding-left: 2rem; font-style: italic; color: var(--primary-green); font-size: 1.3rem; margin: 2rem 0;">
+                        "Every page left unprinted is a prayer answered for the planet."
+                    </blockquote>
+                </div>
+                <div class="content-image">
+                    <img src="/placeholder.svg?height=400&width=600" alt="Digital church bulletin on mobile device with nature background">
+                    <i class="leaf-pattern fas fa-leaf"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Goal Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-image">
+                    <img src="/placeholder.svg?height=400&width=600" alt="Church congregation using QR codes to access digital bulletins">
+                </div>
+                <div class="content-text">
+                    <h2 class="heading-secondary">Our Goal</h2>
+                    <p class="text-large">To empower churches and religious communities to adopt eco-friendly, digital solutions for event planning and worship service communication.</p>
+                    <p class="text-medium">We're preserving the beauty of tradition while protecting the environment for future generations.</p>
+                    <div class="impact-visual">
+                        <h3 style="color: var(--primary-green); font-size: 1.5rem; margin-bottom: 1rem;">
+                            <i class="fas fa-qrcode"></i> Digital Transformation Made Simple
+                        </h3>
+                        <p>Churches can generate customized bulletins, schedules, and announcements that are easily shareable via QR codes and mobile access—eliminating the need for physical printing and contributing to global sustainability efforts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section section">
+        <div class="container">
+            <h2 class="heading-secondary" style="color: white; text-align: center;">Impact by the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">8,000</div>
+                    <div class="stat-label">Sheets per tree</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12,000</div>
+                    <div class="stat-label">Trees saved annually</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1,000</div>
+                    <div class="stat-label">Churches can make a difference</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Generations blessed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Mission Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="heading-secondary" style="text-align: center;">Our Mission</h2>
+            <p class="text-large" style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Our mission is to create lasting change through four foundational pillars:</p>
+            
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <i class="mission-icon fas fa-tree"></i>
+                    <h3 class="mission-title">Preserve Creation</h3>
+                    <p>By reducing the reliance on printed church materials, we aim to save thousands of trees annually. One tree can produce up to 8,000 sheets of paper—imagine the impact when hundreds of churches shift to digital bulletins weekly.</p>
+                </div>
+                
+                <div class="mission-card">
+                    <i class="mission-icon fas fa-praying-hands"></i>
+                    <h3 class="mission-title">Promote Sustainability in Worship</h3>
+                    <p>We help churches honor the Creator by caring for His creation—making eco-consciousness a visible part of faith expression.</p>
+                </div>
+                
+                <div class="mission-card">
+                    <i class="mission-icon fas fa-globe-americas"></i>
+                    <h3 class="mission-title">Advance Climate Protection</h3>
+                    <p>Every church bulletin not printed is a reduction in carbon emissions. Through digital transformation, we help congregations reduce their environmental footprint—one service at a time.</p>
+                </div>
+                
+                <div class="mission-card">
+                    <i class="mission-icon fas fa-bridge"></i>
+                    <h3 class="mission-title">Bridge Tradition and Innovation</h3>
+                    <p>We respect the sacred structure of religious programs while providing a modern, efficient, and user-friendly way to manage them. Whether it's a Sunday service or a multi-day conference, EcoGather keeps everything organized and accessible—without paper waste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why It Matters Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="heading-secondary" style="text-align: center;">Why It Matters</h2>
+            
+            <div class="content-grid" style="margin-top: 3rem;">
+                <div class="content-text">
+                    <h3 style="color: var(--primary-green); font-size: 1.8rem; margin-bottom: 1rem;">
+                        <i class="fas fa-seedling"></i> Environmental Impact
+                    </h3>
+                    <p class="text-medium">Religious organizations print millions of bulletins globally every week. If 1,000 churches switch to EcoGather, we estimate saving over 12,000 trees annually and cutting tons of CO₂ emissions related to paper production and printing.</p>
+                    
+                    <h3 style="color: var(--primary-green); font-size: 1.8rem; margin-bottom: 1rem; margin-top: 2rem;">
+                        <i class="fas fa-coins"></i> Economic Stewardship
+                    </h3>
+                    <p class="text-medium">Churches can redirect funds used for printing and paper logistics into ministry, outreach, or social impact programs.</p>
+                </div>
+                <div class="content-image">
+                    <img src="/placeholder.svg?height=400&width=600" alt="Forest with sunlight streaming through trees, representing environmental preservation">
+                </div>
+            </div>
+            
+            <div class="content-grid" style="margin-top: 4rem;">
+                <div class="content-image">
+                    <img src="/placeholder.svg?height=400&width=600" alt="Multi-generational church family using digital devices together">
+                </div>
+                <div class="content-text">
+                    <h3 style="color: var(--primary-green); font-size: 1.8rem; margin-bottom: 1rem;">
+                        <i class="fas fa-universal-access"></i> Accessibility
+                    </h3>
+                    <p class="text-medium">Digital bulletins ensure that members with visual impairments or those joining remotely can access church materials in formats that suit them.</p>
+                    
+                    <h3 style="color: var(--primary-green); font-size: 1.8rem; margin-bottom: 1rem; margin-top: 2rem;">
+                        <i class="fas fa-child"></i> Legacy for the Next Generation
+                    </h3>
+                    <p class="text-medium">By championing sustainability, the Church becomes a role model in climate consciousness, showing younger generations that faith and responsibility can walk hand-in-hand.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section section">
+        <div class="container">
+            <h2 class="heading-secondary" style="color: white; text-align: center;">Join the Movement</h2>
+            <p class="text-large" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                Be part of a faith community that cares for creation while embracing innovation. Together, we can make every worship service a testament to our commitment to God's earth.
+            </p>
+            <a href="#" class="cta-button">
+                <i class="fas fa-hands-helping"></i> Start Your Digital Journey
+            </a>
+        </div>
+    </section>
+</body>
+</html>

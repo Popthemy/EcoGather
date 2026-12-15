@@ -1,5 +1,6 @@
 import random
 import string
+import uuid
 from django.db import models
 from django.conf import settings
 from django.utils import timezone, text
@@ -62,7 +63,7 @@ class OrganizerImage(models.Model):
         (MEDIUM, 'Medium Priority'),
         (LOW, 'Low Priority')
     )
-
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     organizer = models.ForeignKey(
         Organizer, on_delete=models.CASCADE, related_name='images')
     image_url = models.ImageField(
@@ -91,6 +92,7 @@ class OrganizerImage(models.Model):
 
 class Address(models.Model):
     'address for each organizer, an organizer might have more than one address'
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     organizer = models.ForeignKey(
         Organizer, on_delete=models.CASCADE, related_name='addresses')
@@ -115,7 +117,7 @@ class Address(models.Model):
 
 class Program(models.Model):
     """Categories of event e.g summit, conference"""
-
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(
         max_length=255, unique=True, help_text='Categories of event e.g Conference,Summit,Webinar')
     featured_event = models.ForeignKey(
@@ -132,6 +134,7 @@ class Program(models.Model):
 
 class Event(models.Model):
 
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     code = models.CharField(
         max_length=50,
         unique=True,
@@ -205,6 +208,7 @@ class Event(models.Model):
 
 class EventComment(models.Model):
     '''Comment on Event'''
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     event = models.ForeignKey(
         Event, on_delete=models.CASCADE, related_name='comments'
@@ -234,6 +238,8 @@ class EventComment(models.Model):
 
 class EventImpression(models.Model):
     """Store details that will be used to track/update the impression field on the event"""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+
     event = models.ForeignKey(
         Event, on_delete=models.CASCADE, related_name='event_impression')
     user = models.ForeignKey(
@@ -254,6 +260,7 @@ class EventImpression(models.Model):
 class EventImage(models.Model):
     """ Event can have more than one image for visual.
     Images can be a flyer or from previously held similar events. """
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     HIGH = 'A'
     MEDIUM = 'B'
@@ -293,6 +300,7 @@ class EventImage(models.Model):
 
 
 class Template(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     owner = models.ForeignKey(
         Organizer, on_delete=models.CASCADE, related_name='owned_templates')
 
@@ -388,7 +396,7 @@ class CustomField(models.Model):
         Start Time: 7:30 AM
         End Time: 7:50 AM
     """
-
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     template = models.ForeignKey(
         Template, on_delete=models.CASCADE, related_name='custom_fields')
     label = models.CharField(max_length=255)

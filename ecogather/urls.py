@@ -40,7 +40,7 @@ urlpatterns = [
     # drf social auth
     path('auth/', include('drf_social_oauth2.urls', namespace='drf')),
 
-    path('admin/', admin.site.urls),
+    path('adminxy/', admin.site.urls),
     # path('playground/', include('myutils.urls')),
     path('api/v1/', include(first_version)),
     path('', include('frontend_demo.urls')),

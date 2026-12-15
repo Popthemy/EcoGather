@@ -9,6 +9,7 @@ DEBUG = True
 
 from decouple import config
 from .common import *
+import dj_database_url
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -30,3 +31,14 @@ DATABASES = {
         'PORT': config('DB_PORT'),
     }
 }
+
+DATABASES = {
+    'default': dj_database_url.config(
+        default=os.getenv("DATABASE_URL"),
+        engine='django.db.backends.postgresql_psycopg2',
+        conn_max_age=0,
+        conn_health_checks=True,
+        ssl_require=not config(
+            "DEBUG", "0") == "1"  # Force SSL in production,
+    ),
+    }

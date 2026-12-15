@@ -48,7 +48,6 @@ class IsOrganizerOwnerOrReadOnly(permissions.BasePermission):
     """
 
     def has_permission(self, request, view):
-
         if request.method not in permissions.SAFE_METHODS:
             if 'organizer_pk' in view.kwargs:
                 org_pk = view.kwargs.get('organizer_pk')

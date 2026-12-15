@@ -207,7 +207,6 @@ class EventApiView(GenericAPIView):
                 'total_events': total_events,
                 "data": serializer.data
             }
-
             return Response(data, status=status.HTTP_200_OK)
         return Response(data={'status': 'Success', 'message': 'No event match for the filter'}, status=status.HTTP_404_NOT_FOUND)
 
@@ -245,7 +244,7 @@ class EventDetailApiView(RetrieveUpdateDestroyAPIView):
         track_impression(self.request,event)
 
         if event.organizer.user == user or user.is_staff:
-            return event
+            return event 
 
         if not event.is_private:
             return event
@@ -454,7 +453,6 @@ class CustomFieldApiView(ListCreateAPIView):
                 'data': serializer.data
             }
             return Response(data,status=status.HTTP_201_CREATED)
-
 
         return super().post(request, *args, **kwargs)
 

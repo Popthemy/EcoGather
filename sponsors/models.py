@@ -1,3 +1,4 @@
+import uuid
 from django.db import models
 from django.core.validators import URLValidator
 from django.contrib.contenttypes.models import ContentType
@@ -35,6 +36,7 @@ class SponsorshipManager(models.Manager):
 
 
 class Sponsor(BaseSocialMediaLink):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255, unique=True)
     description = models.TextField(blank=True, null=True)
     email = models.EmailField(unique=True, blank=True, null=True)
@@ -55,6 +57,7 @@ class Sponsor(BaseSocialMediaLink):
 
 class Sponsorship(models.Model):
     """ What is been sponsored by which sponsor"""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     objects = SponsorshipManager()
     sponsor = models.ForeignKey(
         Sponsor, on_delete=models.CASCADE, related_name='sponsors')
