@@ -9,7 +9,7 @@ echo "Current PATH: $PATH"
 python3 --version || { echo 'Python is not available'; exit 1; }
 
 # Create virtual environment using uv
-uv venv .venv || { echo 'Failed to create virtual environment'; exit 1; }
+uv venv .venv --python 3.12 || { echo 'Failed to create virtual environment'; exit 1; }
 
 # Activate virtual environment
 source .venv/bin/activate || { echo 'Failed to activate virtual environment'; exit 1; }
